@@ -146,19 +146,27 @@
 
     async function login() {
       const pwd = document.getElementById("pwd-input").value;
-      const res = await fetch("/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: pwd })
-      });
-      if (res.ok) {
-        adminPassword = pwd;
-        document.getElementById("login-screen").style.display = "none";
-        document.getElementById("admin-screen").style.display = "block";
-        await loadData();
-      } else {
-        document.getElementById("login-error").textContent = "Invalid password";
+      const error = document.getElementById("login-error");
+      error.textContent = "";
+      let res;
+      try {
+        res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pwd })
+        });
+      } catch {
+        error.textContent = "Could not reach the login service. Please try again.";
+        return;
       }
+      if (!res.ok) {
+        error.textContent = res.status === 401 ? "Invalid password" : "Admin login is unavailable. Please try again later.";
+        return;
+      }
+      adminPassword = pwd;
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("admin-screen").style.display = "block";
+      await loadData();
     }
 
     async function loadData() {
