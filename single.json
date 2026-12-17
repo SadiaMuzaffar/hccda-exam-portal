@@ -1,0 +1,482 @@
+[
+  {
+    "question": "Which Huawei Cloud service represents a virtual machine under the IaaS model?",
+    "options": [
+      "OBS",
+      "ECS",
+      "RDS",
+      "CTS"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "question": "What is the geographic area hosting Huawei Cloud data centers called?",
+    "options": [
+      "Region",
+      "Availability Zone",
+      "PoP",
+      "Subnet"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "question": "Which component is mandatory for an ECS instance to boot?",
+    "options": [
+      "Public IP",
+      "NAT Gateway",
+      "System disk",
+      "Data disk"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "Which billing mode fits short-term testing with no long-term commitment?",
+    "options": [
+      "Reserved instance",
+      "Fixed bandwidth",
+      "Yearly/Monthly",
+      "Pay-per-use"
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "question": "Which service gives you an entire physical host to run your own VMs?",
+    "options": [
+      "SFS",
+      "Cloud Eye",
+      "DeH",
+      "ELB"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "Which service manages public, private, and marketplace OS templates?",
+    "options": [
+      "AS",
+      "EVS",
+      "VPC",
+      "IMS"
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "question": "Where does a Security Group apply traffic rules?",
+    "options": [
+      "Instance level",
+      "Region level",
+      "Bucket level",
+      "Account level"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "question": "Where does a Network ACL (NACL) apply traffic rules?",
+    "options": [
+      "Instance level",
+      "AZ level",
+      "OS level",
+      "Subnet level"
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "question": "Which service lets multiple private instances share outbound internet access?",
+    "options": [
+      "IMS",
+      "RDS",
+      "CTS",
+      "NAT Gateway"
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "question": "Which feature connects two VPCs in the same region using private IPs?",
+    "options": [
+      "Cloud Eye",
+      "VPC Peering",
+      "Auto Scaling",
+      "OBS Lifecycle"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "question": "Which storage service stores unstructured files as objects in buckets?",
+    "options": [
+      "EVS",
+      "SFS",
+      "OBS",
+      "DeH"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "Which storage service attaches as a block disk to an ECS instance?",
+    "options": [
+      "IMS",
+      "OBS",
+      "EVS",
+      "SFS"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "Which storage service provides shared file access via NFS or CIFS?",
+    "options": [
+      "EIP",
+      "SFS",
+      "EVS",
+      "OBS"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "question": "What type of data is typically stored in a relational database like RDS?",
+    "options": [
+      "Log archives",
+      "Raw disk images",
+      "Structured tables",
+      "Unstructured video"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "Which service audits resource API operations and account actions?",
+    "options": [
+      "SFS",
+      "CTS",
+      "DeH",
+      "EIP"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "question": "What is the default free retention period for CTS trace logs?",
+    "options": [
+      "90 days",
+      "1 day",
+      "7 days",
+      "30 days"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "Which service distributes incoming traffic across multiple backend instances?",
+    "options": [
+      "IMS",
+      "CTS",
+      "ELB",
+      "EVS"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "Which scaling policy triggers changes based on CPU or memory metrics?",
+    "options": [
+      "Periodic policy",
+      "Manual policy",
+      "Scheduled policy",
+      "Alarm policy"
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "question": "Under the IaaS shared responsibility model, who manages the guest OS?",
+    "options": [
+      "Marketplace vendor",
+      "Customer",
+      "Cloud provider",
+      "Network carrier"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "question": "Which deployment model keeps infrastructure dedicated to one organization?",
+    "options": [
+      "Private cloud",
+      "Edge cache",
+      "Shared hosting",
+      "Public cloud"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "question": "In any cloud service model, what does the customer typically remain responsible for?",
+    "options": [
+      "The physical power grid",
+      "Fiber cables",
+      "Their data and access",
+      "The provider's data center"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "Compared with PaaS and SaaS, what does the customer typically have more of in IaaS?",
+    "options": [
+      "Full OS control",
+      "No network settings",
+      "Zero OS duties",
+      "Only mobile app access"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "question": "Who typically uses SaaS?",
+    "options": [
+      "Hardware engineers",
+      "Cable technicians",
+      "End users",
+      "Rack installers"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "What is a group of data centers inside a Region called?",
+    "options": [
+      "Route table",
+      "Availability Zone",
+      "Bucket",
+      "Policy"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "question": "If one Availability Zone has a power or network failure, what happens to another AZ?",
+    "options": [
+      "It remains isolated from the failure",
+      "The Region changes",
+      "Its data is deleted",
+      "It shuts down immediately"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "question": "What is used to cache static content closer to users?",
+    "options": [
+      "Bare metal racks",
+      "Local hard drives",
+      "Manual backups",
+      "CDN edge locations"
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "question": "Which of the following is always assigned when an ECS instance is created?",
+    "options": [
+      "Load balancer",
+      "Private IP",
+      "Custom domain",
+      "Multi-region copy"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "question": "In which form is data stored in OBS?",
+    "options": [
+      "SQL rows",
+      "Objects",
+      "Block sectors",
+      "CPU threads"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "question": "Which OBS feature prevents data from being modified after it is written?",
+    "options": [
+      "Subnet peering",
+      "Port forwarding",
+      "Write-once-read-many (WORM)",
+      "Auto Scaling"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "Where is an EVS disk backup typically stored?",
+    "options": [
+      "BIOS",
+      "OBS",
+      "RAM",
+      "Browser cache"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "question": "Where are the replicas of an EVS disk typically created?",
+    "options": [
+      "Within the same AZ",
+      "On different continents",
+      "On a DNS server",
+      "Only on the user's laptop"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "question": "A VM in another VPC needs to access an SFS file system in the first VPC. What is required?",
+    "options": [
+      "VPC Peering",
+      "Screen rotation",
+      "Password reset",
+      "Disk formatting"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "question": "What is the default billing style for new objects in OBS?",
+    "options": [
+      "Free forever",
+      "Per-login token",
+      "Fixed 10-year fee",
+      "Pay-as-you-go"
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "question": "In which format is structured data usually organized?",
+    "options": [
+      "Rows and columns",
+      "Only raw videos",
+      "Files with no schema",
+      "Audio clips"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "question": "A key-value structure usually belongs to which category?",
+    "options": [
+      "Ethernet cable",
+      "Power supply",
+      "Semi-structured data",
+      "Physical rack"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "Based on Cloud Eye monitoring, which service can increase or decrease resources?",
+    "options": [
+      "OBS bucket",
+      "Auto Scaling",
+      "BIOS setup",
+      "Notepad"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "question": "What is the main benefit of setting a minimum capacity in Auto Scaling?",
+    "options": [
+      "Storage becomes unlimited",
+      "The security group is removed",
+      "The Region is locked",
+      "A minimum number of instances is always maintained"
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "question": "Traffic increases at the end of every month. Which scaling policy is suitable?",
+    "options": [
+      "Disk detach",
+      "Manual reboot",
+      "Periodic policy",
+      "Bucket delete"
+    ],
+    "answer": [
+      2
+    ]
+  },
+  {
+    "question": "What is the concept of separating compute from storage called?",
+    "options": [
+      "Decoupling",
+      "Formatting",
+      "Defragmenting",
+      "Overclocking"
+    ],
+    "answer": [
+      0
+    ]
+  },
+  {
+    "question": "Which pricing model is typical in the cloud?",
+    "options": [
+      "Buying hardware is mandatory",
+      "Annual advance payment only",
+      "Always the same bill",
+      "Pay for what you use"
+    ],
+    "answer": [
+      3
+    ]
+  }
+]

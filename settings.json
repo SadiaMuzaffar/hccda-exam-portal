@@ -1,0 +1,10 @@
+{
+  "title": "HCCDA Tech Essentials - Theory Exam",
+  "durationMinutes": 180,
+  "maxWarnings": 3,
+  "counts": {
+    "single": 20,
+    "multiple": 20,
+    "true_false": 10
+  }
+}

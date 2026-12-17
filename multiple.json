@@ -1,0 +1,811 @@
+[
+  {
+    "question": "Which factors help determine which Region to choose?",
+    "options": [
+      "Font size",
+      "Service availability",
+      "Compliance rules",
+      "Latency to end users"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which characteristics apply to Availability Zones (AZs) within a region?",
+    "options": [
+      "Physically isolated",
+      "Independent network",
+      "Independent power",
+      "Same single data center"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which problems are common in traditional on-premises IT?",
+    "options": [
+      "Low resource utilization",
+      "High upfront CapEx",
+      "Slow service rollouts",
+      "Automatic instant elastic scaling"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which items can be configured when creating an ECS instance?",
+    "options": [
+      "Image and storage",
+      "Billing mode",
+      "Region and AZ",
+      "Instance flavor/type"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which image types are supported in IMS?",
+    "options": [
+      "Shared images",
+      "Public images",
+      "Private images",
+      "Marketplace images"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which statements describe Security Groups vs. NACLs?",
+    "options": [
+      "NACLs are subnet-level",
+      "NACLs are stateless",
+      "Security groups are instance-level",
+      "Security groups replace all routing"
+    ],
+    "answer": [
+      0,
+      2
+    ]
+  },
+  {
+    "question": "Which issues can occur from attaching an EIP directly to every workload VM?",
+    "options": [
+      "Inability to use a VPC",
+      "Higher IP costs at scale",
+      "Scaling overhead",
+      "Larger public attack surface"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following are Huawei Cloud storage services?",
+    "options": [
+      "SFS",
+      "EVS",
+      "RAID tape library",
+      "OBS"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which use cases fit OBS?",
+    "options": [
+      "Data lake / analytics",
+      "Backups and media",
+      "Static website hosting",
+      "OS boot disk"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which protocols are associated with SFS shared file storage?",
+    "options": [
+      "CIFS/SMB",
+      "NFS",
+      "FTP only",
+      "iSCSI block protocol"
+    ],
+    "answer": [
+      0,
+      1
+    ]
+  },
+  {
+    "question": "Which of the following are categories of data?",
+    "options": [
+      "Unstructured data",
+      "Semi-structured data",
+      "Quantum state data",
+      "Structured data"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which services are part of Huawei Cloud security and governance?",
+    "options": [
+      "Physical cable splicing",
+      "CTS auditing",
+      "Encryption",
+      "IAM / access control"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which parameters define capacity bounds in an Auto Scaling group?",
+    "options": [
+      "Maximum instances",
+      "Static IP lease",
+      "Minimum instances",
+      "Expected instances"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which policy types are available in Auto Scaling?",
+    "options": [
+      "Scheduled",
+      "Random delete",
+      "Alarm",
+      "Periodic"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following are the main cloud service models?",
+    "options": [
+      "SaaS",
+      "IaaS",
+      "DaaS",
+      "PaaS"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which statements apply to Elastic Load Balancer (ELB)?",
+    "options": [
+      "Works with scalable backends",
+      "Distributes traffic across nodes",
+      "Improves availability/fault tolerance",
+      "Replaces all firewalls"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which statements describe Bare Metal Server (BMS) and DeH?",
+    "options": [
+      "DeH dedicates a physical host",
+      "Neither supports enterprise workloads",
+      "BMS provides physical compute",
+      "Both address compliance/isolation"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which benefits are associated with cloud-native transformation?",
+    "options": [
+      "Faster scaling to demand",
+      "Centralized management",
+      "Mandatory fixed hardware lock-in",
+      "Shift from CapEx to OpEx"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which actions can you take on an ECS instance during its lifecycle?",
+    "options": [
+      "Change global physics",
+      "Create and start",
+      "Resize or delete",
+      "Stop and restart"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which difficulties are associated with scaling applications in traditional IT?",
+    "options": [
+      "Instant zero-cost auto-healing",
+      "Complex scaling",
+      "Unpredictable business changes",
+      "Slow resource allocation"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following are benefits of cloud computing?",
+    "options": [
+      "Pay for what you use",
+      "Weeks of waiting for hardware",
+      "Fast resource provisioning",
+      "Global management console"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which points need consideration when using a public cloud?",
+    "options": [
+      "Home electricity bill",
+      "Compliance requirements",
+      "Data sensitivity",
+      "Infrastructure visibility"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "In IaaS, what is the customer responsible for?",
+    "options": [
+      "Applications and data",
+      "Operating system",
+      "The provider's physical data center",
+      "Updates and patches"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "When using PaaS, what can a developer focus on?",
+    "options": [
+      "Physical server assembly",
+      "Data center cooling",
+      "OS installation and patching",
+      "Application and database design"
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "question": "Which of the following are parts of Huawei Cloud infrastructure?",
+    "options": [
+      "Availability Zones",
+      "Edge/PoP locations",
+      "Regions",
+      "Home Wi-Fi routers"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which statements about ECS sizing and capacity are correct?",
+    "options": [
+      "Resources can be adjusted as needed",
+      "vCPU and memory can be increased",
+      "The number of instances can go up or down",
+      "The size can never be changed"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which of the following are ECS billing options?",
+    "options": [
+      "Free lottery",
+      "Reserved instance",
+      "Pay-per-use",
+      "Yearly/Monthly"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following are purposes of DeH and BMS?",
+    "options": [
+      "Browser bookmarks",
+      "Dedicated physical resources",
+      "High-performance workloads",
+      "Compliance and isolation"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following work within a VPC?",
+    "options": [
+      "Route tables",
+      "Subnets and IP ranges",
+      "Security groups and NACLs",
+      "Physical satellite dishes"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which of the following can be part of a security group rule?",
+    "options": [
+      "Monitor brightness",
+      "Protocol and port",
+      "Allow or Deny action",
+      "Source or destination IP"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which points relate to the use of EIP and NAT Gateway?",
+    "options": [
+      "Internet access for private instances",
+      "Bandwidth configuration",
+      "Public network connectivity",
+      "SQL table joins"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which of the following can be managed in OBS?",
+    "options": [
+      "BIOS fan speed",
+      "Encryption and permissions",
+      "Storage classes",
+      "Buckets and objects"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which statements about EVS disks are correct?",
+    "options": [
+      "They provide block storage for ECS",
+      "They are billed by capacity",
+      "They host email inboxes",
+      "They suit high-IOPS, low-latency workloads"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following are characteristics of SFS?",
+    "options": [
+      "GPU chip fabrication",
+      "NFS and CIFS protocols",
+      "Shared file storage",
+      "Access from multiple VMs"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which points relate to database services?",
+    "options": [
+      "Physical tape archives",
+      "Relational vs. non-relational",
+      "Managed database services",
+      "Structured vs. semi-structured"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "On what basis can Auto Scaling policies trigger?",
+    "options": [
+      "Random deletion every minute",
+      "A set time",
+      "A metric threshold",
+      "A recurring schedule"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "What do ELB and Cloud Eye help with when used together?",
+    "options": [
+      "Fault tolerance",
+      "Physical cable cutting",
+      "Traffic distribution",
+      "Performance and health monitoring"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "What does a business gain from a cloud-native approach?",
+    "options": [
+      "Lower upfront CapEx",
+      "Faster scalability",
+      "Buying a new server every time",
+      "Usage-based cost"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following are cloud deployment models?",
+    "options": [
+      "Public cloud",
+      "Offline floppy cloud",
+      "Hybrid cloud",
+      "Private cloud"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following are Huawei Cloud compute services?",
+    "options": [
+      "Dedicated Host (DeH)",
+      "Inkjet Printer Service",
+      "Bare Metal Server (BMS)",
+      "Elastic Cloud Server (ECS)"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which of the following are used for networking and access control?",
+    "options": [
+      "VPC",
+      "Car radiator",
+      "Security Group (SG)",
+      "NACL"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which statements describe a hybrid cloud setup?",
+    "options": [
+      "Public data can stay in the public cloud",
+      "Sensitive data stays in the private cloud",
+      "No network is required",
+      "The two environments communicate over a connection"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which statements describe a private cloud?",
+    "options": [
+      "Full visibility",
+      "Data open on the public internet",
+      "Infrastructure dedicated to the organization",
+      "Suited to compliance and security needs"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which statements describe a public cloud?",
+    "options": [
+      "Infrastructure owned by a cloud service provider",
+      "Compliance and visibility need consideration",
+      "You set up your own server in a room at home",
+      "On-demand access"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which points relate to IAM?",
+    "options": [
+      "Physical power switch",
+      "Least privilege",
+      "Authentication and authorization",
+      "Users and groups"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which points relate to CTS and logging?",
+    "options": [
+      "Record retention",
+      "Auditing and tracking actions",
+      "Printer ink refill",
+      "Log management"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which are good practices for data encryption and secrets?",
+    "options": [
+      "Encrypting data",
+      "Leaving passwords in plain text",
+      "Protecting data in transit and at rest",
+      "Using keys and secrets securely"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which points describe the shared responsibility model?",
+    "options": [
+      "Cloud provider manages physical infrastructure",
+      "Customer manages data and access",
+      "Responsibility shifts across service models",
+      "Zero shared responsibility"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which points apply to IaaS?",
+    "options": [
+      "Only ready-made end-user chat app",
+      "Full control and visibility",
+      "Customer manages OS through data",
+      "Virtual machines provided"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which points apply to PaaS and SaaS?",
+    "options": [
+      "Less OS/infrastructure maintenance overhead",
+      "SaaS runs as an end-user application",
+      "Manual physical server assembly required",
+      "PaaS offers managed services like databases"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "question": "Which statements describe Availability Zones?",
+    "options": [
+      "Single shared generator for all AZs",
+      "Isolated power and network connectivity",
+      "Multiple AZs recommended for critical workloads",
+      "One or more data centers"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which statements compare local disk and EVS?",
+    "options": [
+      "EVS is network block storage and persistent",
+      "EVS only stores plain text",
+      "Local disk data can be lost on stop/restart",
+      "Local disk is attached locally inside the instance"
+    ],
+    "answer": [
+      0,
+      3
+    ]
+  },
+  {
+    "question": "Which concepts are part of Elastic Load Balancer (ELB)?",
+    "options": [
+      "Layer 4 and Layer 7 traffic handling",
+      "Backend server group and health check",
+      "Listener and forwarding policy",
+      "Desktop wallpaper themes"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which features are associated with Cloud Eye?",
+    "options": [
+      "Defragmenting physical tapes",
+      "Monitoring CPU, memory, and disk metrics",
+      "Triggering alarms and notifications",
+      "Working alongside Auto Scaling"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which technologies are part of a cloud-native transformation?",
+    "options": [
+      "Mainframe punch tapes",
+      "Containers and Kubernetes (CCE, CCI)",
+      "Serverless computing (FunctionGraph)",
+      "DevOps/CI-CD, Big Data, and AI"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which points describe containers and FunctionGraph?",
+    "options": [
+      "Can respond to events like OBS bucket uploads",
+      "Requires always-on dedicated VMs per event",
+      "Containers provide OS-level virtualization",
+      "FunctionGraph is event-driven serverless"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "question": "Which statements about Big Data and AI on Huawei Cloud are correct?",
+    "options": [
+      "Using ModelArts with built-in or custom models",
+      "Generating insights to support decisions",
+      "Processing data from multiple sources",
+      "Storing all records on paper ledgers"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "question": "Which of the following are good cloud security practices?",
+    "options": [
+      "IAM agency and temporary credentials",
+      "Multi-layer security protection",
+      "Protecting secrets instead of hardcoding",
+      "Embedding passwords in source code"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ]
+  }
+]

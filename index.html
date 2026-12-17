@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exam Portal</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<section id="start" class="card center">
+  <h1 id="title">Theory Exam</h1>
+  <div class="muted" id="meta"></div>
+  <label class="field" for="name">Student Name</label>
+  <input type="text" id="name" maxlength="60" placeholder="Enter your name">
+  <div class="notice" id="rule"></div>
+  <button id="begin" disabled>Start Exam</button>
+  <p class="error" id="error"></p>
+</section>
+<section id="exam" class="hidden">
+  <header><span class="head-title" id="headTitle"></span><span class="muted" id="who"></span><span class="spacer"></span>
+    <strong id="count"></strong><span id="clock"></span><button id="submit">Submit Theory Exam</button></header>
+  <div class="layout">
+    <aside><div class="legend"><span><i></i>Unanswered</span><span><i class="done"></i>Answered</span></div><div id="list"></div></aside>
+    <div class="question"><div id="question"></div><div class="nav"><button class="alt" id="prev">Previous</button><button id="next">Next</button></div></div>
+  </div>
+</section>
+<section id="result" class="card center hidden"></section>
+<div id="alert" class="hidden"><div class="card">
+  <h2><span>⚠️ Note</span><button id="close" aria-label="Close">×</button></h2>
+  <p>This exam allows <b class="max"></b> screen switches. You have already switched <b id="used"></b> times.</p>
+  <p>The system detected screen switching, such as changing tabs, minimizing the window or opening another app. When the switch count reaches <span class="max"></span>, it will be treated as cheating and the system will automatically submit your exam.</p>
+  <div class="right"><button id="ok">OK</button></div>
+</div></div>
+<script>
+const $ = id => document.getElementById(id);
+const store = { get: () => { try { return localStorage.getItem('exam') } catch { return null } },
+  set: v => { try { v ? localStorage.setItem('exam', v) : localStorage.removeItem('exam') } catch {} } };
+let id, running = false, away = false, timer, info = {}, exam, current = 0;
+const api = async (url, body) => {
+  const r = await fetch(url, { method: 'POST', body: JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error);
+  return data;
+};
+const el = (tag, text, parent) => { const e = document.createElement(tag); e.textContent = text; parent.appendChild(e); return e; };
+const names = { true_false: 'True or False', single: 'Single Choice', multiple: 'Multiple Choices' };
+const clock = n => [n / 3600, n % 3600 / 60, n % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':');
+const answered = i => (exam.answers[i] || []).length > 0;
+
+function done(res) {
+  running = false; clearInterval(timer); store.set(null);
+  $('start').classList.add('hidden'); $('exam').classList.add('hidden'); $('alert').classList.add('hidden');
+  const box = $('result'); box.classList.remove('hidden'); box.textContent = '';
+  el('h1', 'Exam Submitted', box);
+  el('div', res.name, box).className = 'muted';
+  const why = { 'Auto submit: tab switching': 'Tab switch limit reached', 'Time over': 'Time over' }[res.reason];
+  if (why) el('div', why, box).className = 'error';
+  const big = el('div', res.score, box); big.className = 'big'; el('small', '/' + res.total, big);
+  for (const type in names) {
+    const part = (res.sections || {})[type];
+    if (!part) continue;
+    const row = el('div', '', box); row.className = 'row';
+    el('span', names[type], row); el('strong', `${part.score}/${part.total}`, row);
+  }
+  el('button', 'New Student', box).onclick = () => location.reload();
+}
+
+function draw() {
+  const list = $('list'); list.textContent = '';
+  let grid, type;
+  exam.questions.forEach((q, i) => {
+    if (q.type !== type) {
+      type = q.type;
+      const n = exam.questions.filter(x => x.type === type).length;
+      const h = el('p', '', list); el('strong', names[type], h); el('small', ` (Questions:${n} / Points:${n})`, h);
+      grid = el('div', '', list); grid.className = 'grid';
+    }
+    const b = el('button', i + 1, grid);
+    b.className = (answered(i) ? 'done' : '') + (i === current ? ' current' : '');
+    b.onclick = () => { current = i; draw(); };
+  });
+  const q = exam.questions[current], box = $('question'); box.textContent = '';
+  const h = el('p', '', box);
+  el('strong', `${current + 1}/${exam.questions.length}   ${names[q.type]} `, h); el('span', '(1 point)', h).className = 'muted';
+  el('p', q.question, box);
+  q.options.forEach((o, n) => {
+    const label = el('label', '', box); label.className = 'option';
+    const input = document.createElement('input');
+    input.type = q.type === 'multiple' ? 'checkbox' : 'radio';
+    input.name = 'answer'; input.value = n;
+    input.checked = (exam.answers[current] || []).includes(n);
+    const index = current;
+    input.onchange = async () => {
+      const choice = [...box.querySelectorAll('input:checked')].map(x => +x.value);
+      exam.answers[index] = choice; draw();
+      const r = await api('/api/answer', { id, index, choice });
+      if (r.result) done(r.result);
+    };
+    label.append(input, o);
+  });
+  $('count').textContent = `Answered: ${exam.questions.filter((_, i) => answered(i)).length}/${exam.questions.length}`;
+  $('prev').classList.toggle('hidden', current === 0);
+  $('next').classList.toggle('hidden', current === exam.questions.length - 1);
+}
+
+function show(s) {
+  id = s.id;
+  if (s.result) return done(s.result);
+  store.set(id);
+  exam = s; current = 0;
+  info = { warnings: s.warnings, max: s.maxWarnings };
+  const end = Date.now() + s.secondsLeft * 1000;
+  $('start').classList.add('hidden'); $('exam').classList.remove('hidden');
+  $('who').textContent = s.name;
+  draw();
+  running = true;
+  const tick = async () => {
+    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    $('clock').textContent = 'Time left: ' + clock(left);
+    if (!left) { clearInterval(timer); done((await api('/api/submit', { id })).result); }
+  };
+  clearInterval(timer); timer = setInterval(tick, 1000); tick();
+}
+
+// one warning each time the student leaves; blur and visibilitychange can both fire
+async function left() {
+  if (!running || away) return;
+  away = true;
+  const r = await api('/api/warning', { id });
+  if (r.result) return done(r.result);
+  info.warnings = r.warnings;
+  $('used').textContent = r.warnings;
+  document.querySelectorAll('.max').forEach(e => e.textContent = info.max);
+  $('alert').classList.remove('hidden');
+}
+document.addEventListener('visibilitychange', () => document.hidden ? left() : away = false);
+addEventListener('blur', left);
+addEventListener('focus', () => away = false);
+
+$('ok').onclick = $('close').onclick = () => { away = false; $('alert').classList.add('hidden'); };
+$('prev').onclick = () => { current--; draw(); };
+$('next').onclick = () => { current++; draw(); };
+$('name').oninput = () => $('begin').disabled = !$('name').value.trim();
+$('name').onkeydown = e => { if (e.key === 'Enter') $('begin').click(); };
+$('begin').onclick = async () => {
+  try { show(await api('/api/start', { name: $('name').value })); }
+  catch (e) { $('error').textContent = e.message; }
+};
+let asked = 0;
+$('submit').onclick = async () => {
+  if (Date.now() - asked > 4000) {
+    asked = Date.now(); $('submit').textContent = 'Click again to confirm';
+    setTimeout(() => $('submit').textContent = 'Submit Theory Exam', 4000); return;
+  }
+  done((await api('/api/submit', { id })).result);
+};
+fetch('/api/info').then(r => r.json()).then(d => {
+  $('title').textContent = $('headTitle').textContent = document.title = d.title;
+  $('meta').textContent = `${d.count} Questions \u00b7 ${d.minutes} Minutes`;
+  $('rule').textContent = `Do not switch tabs or windows. On switch #${d.maxWarnings} your exam will be submitted automatically.`;
+});
+if (store.get()) api('/api/session', { id: store.get() }).then(show).catch(() => store.set(null));
+</script>
+</body></html>

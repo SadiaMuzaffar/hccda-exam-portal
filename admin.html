@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Admin</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #f3f4f6; color: #1f2937; }
+
+    /* Login Card */
+    #login-screen {
+      display: flex; align-items: center; justify-content: center; min-height: 100vh;
+    }
+    .login-card {
+      background: #fff; padding: 36px 32px; border-radius: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06); width: 100%; max-width: 380px; text-align: center;
+    }
+    .login-card h2 { margin: 0 0 20px; font-size: 20px; font-weight: 700; }
+    .login-card input {
+      width: 100%; padding: 11px 14px; border: 1px solid #d1d5db; border-radius: 6px;
+      font-size: 15px; margin-bottom: 14px; outline: none;
+    }
+    .login-card button {
+      width: 100%; padding: 11px; background: #b91c1c; color: #fff; border: none;
+      border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .login-card button:hover { background: #991b1b; }
+    .error-msg { color: #b91c1c; font-size: 13px; margin-top: 10px; }
+
+    /* Admin Dashboard */
+    #admin-screen { display: none; max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
+    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .header-row h1 { margin: 0; font-size: 22px; font-weight: 700; }
+    .save-btn {
+      background: #b91c1c; color: #fff; border: none; padding: 10px 20px;
+      border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .save-btn:hover { background: #991b1b; }
+
+    .settings-card {
+      background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+    }
+    @media (max-width: 700px) {
+      .settings-card { grid-template-columns: 1fr; }
+    }
+    .settings-card label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #374151; }
+    .settings-card input {
+      width: 100%; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;
+    }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #fff; border: 1px solid #e5e7eb; padding: 10px 18px; border-radius: 8px;
+      font-size: 14px; font-weight: 500; cursor: pointer; color: #374151;
+    }
+    .tab-btn.active { background: #b91c1c; color: #fff; border-color: #b91c1c; font-weight: 600; }
+
+    /* Question Cards */
+    .q-card {
+      background: #fff; border-radius: 8px; padding: 18px 20px; margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .q-header strong { font-size: 14px; }
+    .delete-btn {
+      background: none; border: none; color: #b91c1c; font-size: 13px; cursor: pointer; font-weight: 500;
+    }
+    .q-card textarea {
+      width: 100%; min-height: 62px; padding: 10px 12px; border: 1px solid #e5e7eb;
+      border-radius: 6px; font-size: 14px; resize: vertical; margin-bottom: 12px; color: #1f2937;
+    }
+    .tf-options { display: flex; gap: 20px; align-items: center; font-size: 14px; }
+    .tf-options label, .opt-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    input[type="radio"], input[type="checkbox"] { accent-color: #b91c1c; width: 15px; height: 15px; }
+
+    .opt-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .opt-row input[type="text"] {
+      flex: 1; padding: 7px 10px; border: 1px solid #e5e7eb; border-radius: 5px; font-size: 14px;
+    }
+
+    /* Dashed Add Button */
+    .add-btn {
+      width: 100%; padding: 16px; background: #fff; border: 1.5px dashed #b91c1c;
+      color: #b91c1c; border-radius: 8px; font-size: 14px; font-weight: 600;
+      cursor: pointer; margin-top: 8px;
+    }
+    .add-btn:hover { background: #fef2f2; }
+    #save-status { font-size: 13px; color: #15803d; margin-right: 12px; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h2>Admin Panel</h2>
+      <input type="password" id="pwd-input" placeholder="Password" onkeydown="if(event.key==='Enter') login()" />
+      <button onclick="login()">Login</button>
+      <div class="error-msg" id="login-error"></div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="admin-screen">
+    <div class="header-row">
+      <h1>Exam Admin</h1>
+      <div>
+        <span id="save-status"></span>
+        <button class="save-btn" onclick="saveAll()">Save Changes</button>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <div>
+        <label>Exam title</label>
+        <input type="text" id="set-title" />
+      </div>
+      <div>
+        <label>Time (minutes)</label>
+        <input type="number" id="set-time" />
+      </div>
+      <div>
+        <label>Auto submit on switch #</label>
+        <input type="number" id="set-warnings" />
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-tf" onclick="switchTab('true_false')">True or False (0)</button>
+      <button class="tab-btn" id="tab-single" onclick="switchTab('single')">Single Choice (0)</button>
+      <button class="tab-btn" id="tab-multi" onclick="switchTab('multiple')">Multiple Choices (0)</button>
+    </div>
+
+    <div id="questions-list"></div>
+    <button class="add-btn" id="add-btn" onclick="addQuestion()">+ Add True or False question</button>
+  </div>
+
+  <script>
+    let adminPassword = "";
+    let currentTab = "true_false";
+    let data = { settings: {}, true_false: [], single: [], multiple: [] };
+
+    async function login() {
+      const pwd = document.getElementById("pwd-input").value;
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pwd })
+      });
+      if (res.ok) {
+        adminPassword = pwd;
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("admin-screen").style.display = "block";
+        await loadData();
+      } else {
+        document.getElementById("login-error").textContent = "Invalid password";
+      }
+    }
+
+    async function loadData() {
+      const res = await fetch("/api/exam", {
+        headers: { "x-admin-password": adminPassword }
+      });
+      data = await res.json();
+      document.getElementById("set-title").value = data.settings.title || "";
+      document.getElementById("set-time").value = data.settings.durationMinutes || 180;
+      document.getElementById("set-warnings").value = data.settings.maxWarnings || 3;
+      updateTabCounts();
+      renderQuestions();
+    }
+
+    function updateTabCounts() {
+      document.getElementById("tab-tf").textContent = `True or False (${data.true_false.length})`;
+      document.getElementById("tab-single").textContent = `Single Choice (${data.single.length})`;
+      document.getElementById("tab-multi").textContent = `Multiple Choices (${data.multiple.length})`;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (tab === "true_false") {
+        document.getElementById("tab-tf").classList.add("active");
+        document.getElementById("add-btn").textContent = "+ Add True or False question";
+      } else if (tab === "single") {
+        document.getElementById("tab-single").classList.add("active");
+        document.getElementById("add-btn").textContent = "+ Add Single Choice question";
+      } else {
+        document.getElementById("tab-multi").classList.add("active");
+        document.getElementById("add-btn").textContent = "+ Add Multiple Choice question";
+      }
+      renderQuestions();
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById("questions-list");
+      list.innerHTML = "";
+      const arr = data[currentTab];
+
+      arr.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        let optionsHtml = "";
+        if (currentTab === "true_false") {
+          const isTrue = q.answer === true || q.answer === "True";
+          optionsHtml = `
+            <div class="tf-options">
+              <label><input type="radio" name="tf_${idx}" ${isTrue ? "checked" : ""} onchange="data.true_false[${idx}].answer = true" /> True</label>
+              <label><input type="radio" name="tf_${idx}" ${!isTrue ? "checked" : ""} onchange="data.true_false[${idx}].answer = false" /> False</label>
+            </div>`;
+        } else if (currentTab === "single") {
+          const opts = q.options || ["", "", "", ""];
+          const ansArr = Array.isArray(q.answer) ? q.answer : [Number(q.answer)];
+          optionsHtml = opts.map((opt, oi) => `
+            <div class="opt-row">
+              <input type="radio" name="sg_${idx}" ${ansArr.includes(oi) ? "checked" : ""} onchange="data.single[${idx}].answer = [${oi}]" />
+              <input type="text" value="${escapeAttr(opt)}" oninput="data.single[${idx}].options[${oi}] = this.value" />
+            </div>`).join("");
+        } else {
+          const opts = q.options || ["", "", "", ""];
+          const ansArr = Array.isArray(q.answer) ? q.answer : [];
+          optionsHtml = opts.map((opt, oi) => `
+            <div class="opt-row">
+              <input type="checkbox" ${ansArr.includes(oi) ? "checked" : ""} onchange="toggleMulti(${idx}, ${oi}, this.checked)" />
+              <input type="text" value="${escapeAttr(opt)}" oninput="data.multiple[${idx}].options[${oi}] = this.value" />
+            </div>`).join("");
+        }
+
+        card.innerHTML = `
+          <div class="q-header">
+            <strong>Q${idx + 1}</strong>
+            <button class="delete-btn" onclick="deleteQuestion(${idx})">Delete</button>
+          </div>
+          <textarea oninput="data['${currentTab}'][${idx}].question = this.value">${escapeAttr(q.question)}</textarea>
+          ${optionsHtml}
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function toggleMulti(qIdx, oIdx, checked) {
+      if (!Array.isArray(data.multiple[qIdx].answer)) data.multiple[qIdx].answer = [];
+      const set = new Set(data.multiple[qIdx].answer);
+      if (checked) set.add(oIdx); else set.delete(oIdx);
+      data.multiple[qIdx].answer = Array.from(set).sort((a, b) => a - b);
+    }
+
+    function deleteQuestion(idx) {
+      data[currentTab].splice(idx, 1);
+      updateTabCounts();
+      renderQuestions();
+    }
+
+    function addQuestion() {
+      if (currentTab === "true_false") {
+        data.true_false.push({ question: "", answer: true });
+      } else if (currentTab === "single") {
+        data.single.push({ question: "", options: ["Option A", "Option B", "Option C", "Option D"], answer: [0] });
+      } else {
+        data.multiple.push({ question: "", options: ["Option A", "Option B", "Option C", "Option D"], answer: [0] });
+      }
+      updateTabCounts();
+      renderQuestions();
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    async function saveAll() {
+      data.settings.title = document.getElementById("set-title").value;
+      data.settings.durationMinutes = parseInt(document.getElementById("set-time").value, 10) || 180;
+      data.settings.maxWarnings = parseInt(document.getElementById("set-warnings").value, 10) || 3;
+
+      const status = document.getElementById("save-status");
+      status.textContent = "Saving...";
+      const res = await fetch("/api/save", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-password": adminPassword
+        },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        status.textContent = "Saved! Live on Student Portal.";
+        setTimeout(() => status.textContent = "", 3000);
+      } else {
+        status.textContent = "Error saving.";
+      }
+    }
+  </script>
+</body>
+</html>

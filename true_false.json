@@ -1,0 +1,102 @@
+[
+  {
+    "question": "An Availability Zone always contains more than one Region.",
+    "answer": false
+  },
+  {
+    "question": "An ECS instance can launch without a system disk.",
+    "answer": false
+  },
+  {
+    "question": "A single EIP can be bound to only one resource at a time.",
+    "answer": true
+  },
+  {
+    "question": "OBS bucket names must be globally unique.",
+    "answer": true
+  },
+  {
+    "question": "EVS disks are billed for their provisioned capacity even if not fully used.",
+    "answer": true
+  },
+  {
+    "question": "SFS allows multiple instances in the same VPC to read and write shared files.",
+    "answer": true
+  },
+  {
+    "question": "Under the shared responsibility model, the customer is responsible for their data.",
+    "answer": true
+  },
+  {
+    "question": "Auto Scaling cannot reduce the number of instances when demand drops.",
+    "answer": false
+  },
+  {
+    "question": "Cloud Eye is used for monitoring cloud resources and metrics.",
+    "answer": true
+  },
+  {
+    "question": "VPC Peering in the same region requires route configuration to communicate.",
+    "answer": true
+  },
+  {
+    "question": "A Region can contain one or more Availability Zones.",
+    "answer": true
+  },
+  {
+    "question": "An ECS instance can never be stopped or deleted.",
+    "answer": false
+  },
+  {
+    "question": "A security group and a NACL both work at the same level.",
+    "answer": false
+  },
+  {
+    "question": "If an OBS bucket name already exists, a different name must be chosen.",
+    "answer": true
+  },
+  {
+    "question": "If an EVS disk is 100 GB and only 1 GB is used, billing is based on the provisioned size.",
+    "answer": true
+  },
+  {
+    "question": "SFS can be attached to only one VM, so two VMs cannot access it at the same time.",
+    "answer": false
+  },
+  {
+    "question": "CTS can be used to audit account and resource activity.",
+    "answer": true
+  },
+  {
+    "question": "Setting a maximum limit in Auto Scaling prevents an unlimited number of instances from being created.",
+    "answer": true
+  },
+  {
+    "question": "Cloud Eye metrics can be used to trigger alerts or actions.",
+    "answer": true
+  },
+  {
+    "question": "Cloud computing is limited to big data and AI.",
+    "answer": false
+  },
+  {
+    "question": "VPC Peering creates a connection between two VPCs.",
+    "answer": true
+  },
+  {
+    "question": "OBS is intended to be used as an ECS system disk.",
+    "answer": false
+  },
+  {
+    "question": "Auto Scaling lets you configure minimum, expected, and maximum instance limits.",
+    "answer": true
+  },
+  {
+    "question": "FunctionGraph is a serverless service.",
+    "answer": true
+  },
+  {
+    "question": "CCE and CCI are Huawei Cloud container services.",
+    "answer": true
+  }
+]
