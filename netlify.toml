@@ -1,8 +1,11 @@
 [build]
+  base = "."
+  command = "npm ci --omit=dev --ignore-scripts"
   publish = "public"
   functions = "netlify/functions"
 
 [functions]
+  node_bundler = "esbuild"
   included_files = ["dataset/**", "data/**"]
 
 [[redirects]]

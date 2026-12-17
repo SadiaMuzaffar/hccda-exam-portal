@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 function jsonResp(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -104,9 +104,22 @@ function publicSessionView(session) {
 export default async (req) => {
   const url = new URL(req.url);
   const route = url.pathname.replace(/^\/(\.netlify\/functions\/api|api)/, "");
-  const store = getStore("exam-portal-store");
 
   try {
+    if (["/login", "/exam", "/save"].includes(route) && !ADMIN_PASSWORD) {
+      return jsonResp({ error: "Admin login is not configured" }, 503);
+    }
+
+    if (req.method === "POST" && route === "/login") {
+      const { password } = await req.json();
+      if (password === ADMIN_PASSWORD) {
+        return jsonResp({ ok: true });
+      }
+      return jsonResp({ error: "Wrong password" }, 401);
+    }
+
+    const store = getStore("exam-portal-store");
+
     // --- Student Endpoints ---
     if (req.method === "GET" && route === "/info") {
       const { settings, true_false, single, multiple } = await getExamData(store);
@@ -223,14 +236,6 @@ export default async (req) => {
     }
 
     // --- Admin Endpoints ---
-    if (req.method === "POST" && route === "/login") {
-      const { password } = await req.json();
-      if (password === ADMIN_PASSWORD) {
-        return jsonResp({ ok: true });
-      }
-      return jsonResp({ ok: false, error: "Wrong password" }, 401);
-    }
-
     if (req.method === "GET" && route === "/exam") {
       const auth = req.headers.get("x-admin-password");
       if (auth !== ADMIN_PASSWORD) {
