@@ -8,14 +8,14 @@
   <input type="text" id="name" maxlength="60" placeholder="Enter your name">
   <div class="notice" id="rule"></div>
   <button id="begin" disabled>Start Exam</button>
-  <p class="error" id="error"></p>
+  <p class="error" id="error" role="alert"></p>
 </section>
 <section id="exam" class="hidden">
   <header><span class="head-title" id="headTitle"></span><span class="muted" id="who"></span><span class="spacer"></span>
     <strong id="count"></strong><span id="clock"></span><button id="submit">Submit Theory Exam</button></header>
   <div class="layout">
     <aside><div class="legend"><span><i></i>Unanswered</span><span><i class="done"></i>Answered</span></div><div id="list"></div></aside>
-    <div class="question"><div id="question"></div><div class="nav"><button class="alt" id="prev">Previous</button><button id="next">Next</button></div></div>
+    <div class="question"><p class="error" id="exam-error" role="alert" hidden></p><div id="question"></div><div class="nav"><button class="alt" id="prev">Previous</button><button id="next">Next</button></div></div>
   </div>
 </section>
 <section id="result" class="card center hidden"></section>
@@ -30,12 +30,24 @@ const $ = id => document.getElementById(id);
 const store = { get: () => { try { return localStorage.getItem('exam') } catch { return null } },
   set: v => { try { v ? localStorage.setItem('exam', v) : localStorage.removeItem('exam') } catch {} } };
 let id, running = false, away = false, timer, info = {}, exam, current = 0;
+let ready = false, starting = false, submitting = false, pending = Promise.resolve();
+const saving = new Set();
 const api = async (url, body) => {
-  const r = await fetch(url, { method: 'POST', body: JSON.stringify(body) });
-  const data = await r.json();
-  if (!r.ok) throw new Error(data.error);
+  const r = await fetch(url, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+  const data = await r.json().catch(() => null);
+  if (!r.ok || !data) throw Object.assign(new Error(data?.error || 'Could not reach the exam service. Please try again.'), { status: r.status });
   return data;
 };
+const queue = action => {
+  const request = pending.then(action);
+  pending = request.catch(() => {});
+  return request;
+};
+const examError = message => {
+  $('exam-error').textContent = message;
+  $('exam-error').hidden = !message;
+};
+const updateStart = () => $('begin').disabled = !ready || starting || !$('name').value.trim();
 const el = (tag, text, parent) => { const e = document.createElement(tag); e.textContent = text; parent.appendChild(e); return e; };
 const names = { true_false: 'True or False', single: 'Single Choice', multiple: 'Multiple Choices' };
 const clock = n => [n / 3600, n % 3600 / 60, n % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':');
@@ -83,12 +95,26 @@ function draw() {
     input.type = q.type === 'multiple' ? 'checkbox' : 'radio';
     input.name = 'answer'; input.value = n;
     input.checked = (exam.answers[current] || []).includes(n);
+    input.disabled = saving.has(current) || submitting;
     const index = current;
     input.onchange = async () => {
       const choice = [...box.querySelectorAll('input:checked')].map(x => +x.value);
-      exam.answers[index] = choice; draw();
-      const r = await api('/api/answer', { id, index, choice });
-      if (r.result) done(r.result);
+      saving.add(index);
+      box.querySelectorAll('input').forEach(option => option.disabled = true);
+      try {
+        await queue(async () => {
+          if (!running) return;
+          const r = await api('/api/answer', { id, index, choice });
+          if (r.result) return done(r.result);
+          exam.answers[index] = choice;
+          if ($('exam-error').textContent.startsWith(`Answer ${index + 1} `)) examError('');
+        });
+      } catch {
+        examError(`Answer ${index + 1} was not confirmed. Select it again to retry.`);
+      } finally {
+        saving.delete(index);
+        if (running) draw();
+      }
     };
     label.append(input, o);
   });
@@ -108,10 +134,10 @@ function show(s) {
   $('who').textContent = s.name;
   draw();
   running = true;
-  const tick = async () => {
-    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+  const tick = () => {
+    const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
     $('clock').textContent = 'Time left: ' + clock(left);
-    if (!left) { clearInterval(timer); done((await api('/api/submit', { id })).result); }
+    if (!left) { clearInterval(timer); submitExam(); }
   };
   clearInterval(timer); timer = setInterval(tick, 1000); tick();
 }
@@ -120,12 +146,19 @@ function show(s) {
 async function left() {
   if (!running || away) return;
   away = true;
-  const r = await api('/api/warning', { id });
-  if (r.result) return done(r.result);
-  info.warnings = r.warnings;
-  $('used').textContent = r.warnings;
-  document.querySelectorAll('.max').forEach(e => e.textContent = info.max);
-  $('alert').classList.remove('hidden');
+  try {
+    await queue(async () => {
+      if (!running) return;
+      const r = await api('/api/warning', { id });
+      if (r.result) return done(r.result);
+      info.warnings = r.warnings;
+      $('used').textContent = r.warnings;
+      document.querySelectorAll('.max').forEach(e => e.textContent = info.max);
+      $('alert').classList.remove('hidden');
+    });
+  } catch {
+    examError('Could not record the tab switch. Check your connection.');
+  }
 }
 document.addEventListener('visibilitychange', () => document.hidden ? left() : away = false);
 addEventListener('blur', left);
@@ -134,25 +167,63 @@ addEventListener('focus', () => away = false);
 $('ok').onclick = $('close').onclick = () => { away = false; $('alert').classList.add('hidden'); };
 $('prev').onclick = () => { current--; draw(); };
 $('next').onclick = () => { current++; draw(); };
-$('name').oninput = () => $('begin').disabled = !$('name').value.trim();
+$('name').oninput = updateStart;
 $('name').onkeydown = e => { if (e.key === 'Enter') $('begin').click(); };
 $('begin').onclick = async () => {
+  if (!ready || starting) return;
+  starting = true;
+  updateStart();
+  $('error').textContent = '';
   try { show(await api('/api/start', { name: $('name').value })); }
   catch (e) { $('error').textContent = e.message; }
+  finally { starting = false; updateStart(); }
 };
+async function submitExam() {
+  if (!running || submitting) return;
+  submitting = true;
+  $('submit').disabled = true;
+  draw();
+  try {
+    await queue(async () => {
+      if (running) done((await api('/api/submit', { id })).result);
+    });
+  } catch {
+    examError('Submission was not confirmed. Check your connection and try again.');
+  } finally {
+    submitting = false;
+    $('submit').disabled = false;
+    if (running) draw();
+  }
+}
 let asked = 0;
 $('submit').onclick = async () => {
   if (Date.now() - asked > 4000) {
     asked = Date.now(); $('submit').textContent = 'Click again to confirm';
     setTimeout(() => $('submit').textContent = 'Submit Theory Exam', 4000); return;
   }
-  done((await api('/api/submit', { id })).result);
+  await submitExam();
 };
-fetch('/api/info').then(r => r.json()).then(d => {
-  $('title').textContent = $('headTitle').textContent = document.title = d.title;
-  $('meta').textContent = `${d.count} Questions \u00b7 ${d.minutes} Minutes`;
-  $('rule').textContent = `Do not switch tabs or windows. On switch #${d.maxWarnings} your exam will be submitted automatically.`;
-});
-if (store.get()) api('/api/session', { id: store.get() }).then(show).catch(() => store.set(null));
+async function init() {
+  const saved = store.get();
+  try {
+    if (saved) {
+      try { show(await api('/api/session', { id: saved })); }
+      catch (error) {
+        if (error.status !== 404) throw error;
+        store.set(null);
+      }
+    }
+    const details = await api('/api/info');
+    $('title').textContent = $('headTitle').textContent = document.title = details.title;
+    $('meta').textContent = `${details.count} Questions · ${details.minutes} Minutes`;
+    $('rule').textContent = `Do not switch tabs or windows. On switch #${details.maxWarnings} your exam will be submitted automatically.`;
+    ready = details.count > 0;
+    updateStart();
+    if (!ready) $('error').textContent = 'There are no questions available yet.';
+  } catch {
+    $('error').textContent = 'Could not load the exam. Check your connection and reload this page.';
+  }
+}
+init();
 </script>
 </body></html>
