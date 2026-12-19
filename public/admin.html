@@ -90,6 +90,8 @@
     }
     .add-btn:hover { background: #fef2f2; }
     #save-status { font-size: 13px; color: #15803d; margin-right: 12px; font-weight: 500; }
+    #save-status[data-error] { color: #b91c1c; }
+    button:disabled { opacity: .55; cursor: default; }
   </style>
 </head>
 <body>
@@ -99,8 +101,8 @@
     <div class="login-card">
       <h2>Admin Panel</h2>
       <input type="password" id="pwd-input" placeholder="Password" onkeydown="if(event.key==='Enter') login()" />
-      <button onclick="login()">Login</button>
-      <div class="error-msg" id="login-error"></div>
+      <button id="login-btn" onclick="login()">Login</button>
+      <div class="error-msg" id="login-error" role="alert"></div>
     </div>
   </div>
 
@@ -109,8 +111,8 @@
     <div class="header-row">
       <h1>Exam Admin</h1>
       <div>
-        <span id="save-status"></span>
-        <button class="save-btn" onclick="saveAll()">Save Changes</button>
+        <span id="save-status" role="status"></span>
+        <button class="save-btn" id="save-btn" onclick="saveAll()">Save Changes</button>
       </div>
     </div>
 
@@ -121,11 +123,11 @@
       </div>
       <div>
         <label>Time (minutes)</label>
-        <input type="number" id="set-time" />
+        <input type="number" id="set-time" min="1" required />
       </div>
       <div>
         <label>Auto submit on switch #</label>
-        <input type="number" id="set-warnings" />
+        <input type="number" id="set-warnings" min="1" required />
       </div>
     </div>
 
@@ -145,40 +147,54 @@
     let data = { settings: {}, true_false: [], single: [], multiple: [] };
 
     async function login() {
-      const pwd = document.getElementById("pwd-input").value;
+      const input = document.getElementById("pwd-input");
+      const pwd = input.value;
+      const button = document.getElementById("login-btn");
       const error = document.getElementById("login-error");
+      if (button.disabled) return;
+      if (!pwd) {
+        error.textContent = "Enter your admin password.";
+        return;
+      }
+      button.disabled = true;
       error.textContent = "";
-      let res;
       try {
-        res = await fetch("/api/login", {
+        const res = await fetch("/api/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ password: pwd })
         });
+        if (!res.ok) {
+          error.textContent = res.status === 401 ? "Invalid password" : "Admin login is unavailable. Please try again later.";
+          return;
+        }
+        if (!(await loadData(pwd))) {
+          error.textContent = "Signed in, but the exam could not load. Please try again.";
+          return;
+        }
+        adminPassword = pwd;
+        input.value = "";
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("admin-screen").style.display = "block";
       } catch {
-        error.textContent = "Could not reach the login service. Please try again.";
-        return;
+        error.textContent = "Could not load the admin panel. Please try again.";
+      } finally {
+        button.disabled = false;
       }
-      if (!res.ok) {
-        error.textContent = res.status === 401 ? "Invalid password" : "Admin login is unavailable. Please try again later.";
-        return;
-      }
-      adminPassword = pwd;
-      document.getElementById("login-screen").style.display = "none";
-      document.getElementById("admin-screen").style.display = "block";
-      await loadData();
     }
 
-    async function loadData() {
+    async function loadData(password) {
       const res = await fetch("/api/exam", {
-        headers: { "x-admin-password": adminPassword }
+        headers: { "x-admin-password": password }
       });
+      if (!res.ok) return false;
       data = await res.json();
       document.getElementById("set-title").value = data.settings.title || "";
       document.getElementById("set-time").value = data.settings.durationMinutes || 180;
       document.getElementById("set-warnings").value = data.settings.maxWarnings || 3;
       updateTabCounts();
       renderQuestions();
+      return true;
     }
 
     function updateTabCounts() {
@@ -282,24 +298,36 @@
 
     async function saveAll() {
       data.settings.title = document.getElementById("set-title").value;
-      data.settings.durationMinutes = parseInt(document.getElementById("set-time").value, 10) || 180;
-      data.settings.maxWarnings = parseInt(document.getElementById("set-warnings").value, 10) || 3;
+      const time = document.getElementById("set-time");
+      const warnings = document.getElementById("set-warnings");
+      if (!time.reportValidity() || !warnings.reportValidity()) return;
+      data.settings.durationMinutes = time.valueAsNumber;
+      data.settings.maxWarnings = warnings.valueAsNumber;
 
       const status = document.getElementById("save-status");
+      const button = document.getElementById("save-btn");
+      button.disabled = true;
+      status.removeAttribute("data-error");
       status.textContent = "Saving...";
-      const res = await fetch("/api/save", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-password": adminPassword
-        },
-        body: JSON.stringify(data)
-      });
-      if (res.ok) {
-        status.textContent = "Saved! Live on Student Portal.";
-        setTimeout(() => status.textContent = "", 3000);
-      } else {
-        status.textContent = "Error saving.";
+      try {
+        const res = await fetch("/api/save", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-admin-password": adminPassword
+          },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) {
+          const result = await res.json().catch(() => null);
+          throw new Error(result?.error || "Could not save. Please try again.");
+        }
+        status.textContent = "Saved for new exam attempts.";
+      } catch (error) {
+        status.setAttribute("data-error", "");
+        status.textContent = error.message || "Could not save. Please try again.";
+      } finally {
+        button.disabled = false;
       }
     }
   </script>
